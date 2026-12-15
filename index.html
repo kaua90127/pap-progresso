@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress - Contadores em Tempo Real</title>
+  <!-- Ligação ao ficheiro de estilos CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Cabeçalho principal inspirado no Neal.fun -->
+  <header class="top-header">
+    <div class="header-content">
+      <h1 class="logo-title">Progress</h1>
+      <!-- Botão preparado para a próxima fase (Login com Supabase) -->
+      <button id="btn-login" class="btn-outline" title="Disponível na próxima etapa">
+        Entrar / Criar Conta
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container">
+    
+    <!-- Secção de barras automáticas (estilo Neal.fun) -->
+    <section class="progress-card">
+      <div id="auto-progress-list" class="progress-list">
+        <!-- As barras automáticas são inseridas aqui pelo script.js -->
+      </div>
+    </section>
+
+    <!-- Secção para adicionar datas personalizadas -->
+    <section class="progress-card custom-section">
+      <div class="section-header">
+        <h2>As Minhas Datas</h2>
+        <button id="btn-toggle-form" class="btn-primary">+ Nova Data</button>
+      </div>
+
+      <!-- Formulário escondido inicialmente para criar uma nova data -->
+      <form id="custom-event-form" class="event-form hidden">
+        <div class="form-row">
+          <div class="form-group icon-group">
+            <label for="event-icon">Ícone</label>
+            <input type="text" id="event-icon" value="🎯" maxlength="4" required />
+          </div>
+          <div class="form-group title-group">
+            <label for="event-title">Nome do Evento</label>
+            <input type="text" id="event-title" placeholder="Ex: Exames Nacionais, Férias..." required />
+          </div>
+          <div class="form-group date-group">
+            <label for="event-date">Data e Hora</label>
+            <input type="datetime-local" id="event-date" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-form" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Data</button>
+        </div>
+      </form>
+
+      <!-- Lista onde aparecem as datas criadas pelo utilizador -->
+      <div id="custom-progress-list" class="progress-list">
+        <p id="empty-message" class="empty-text">Ainda não adicionaste nenhuma data personalizada.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Ligação ao ficheiro JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
